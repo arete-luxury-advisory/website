@@ -69,7 +69,7 @@ else, ask why before merging it.
 2. **Wait for the preview link.** Within a few minutes Cloudflare posts a
    comment on the pull request with a **Preview URL**: a temporary copy of the
    whole site with your change in it. It looks like
-   `https://<branch-name>-arete-website.<your-subdomain>.workers.dev`.
+   `https://<branch-name>-arete-website.mark-dozar.workers.dev`.
 3. **Check the preview** on a computer and on a phone. Read the pull request
    summary to see what changed and where to look.
 4. **Happy with it?** Click **Merge pull request** on GitHub. The change goes
