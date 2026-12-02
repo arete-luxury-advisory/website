@@ -38,7 +38,7 @@
   //    Cloudflare dashboard. Adding routes here would override the dashboard
   //    on every publish.
   //  - "workers_dev": left at its default (on), so the site is also served at
-  //    arete-website.<subdomain>.workers.dev. Until the custom domain works,
+  //    arete-website.mark-dozar.workers.dev. Until the custom domain works,
   //    that is the site's only address. AFTER areteluxuryadvisory.com is
   //    attached and loading, add  "workers_dev": false,  above "preview_urls"
   //    to retire that second public copy. Do it here, not only in the

@@ -66,10 +66,16 @@ else, ask why before merging it.
    directly on GitHub instead, choose **Create a new branch for this commit and
    start a pull request** when you save, never **Commit directly to the `main`
    branch**.
-2. **Wait for the preview link.** Within a few minutes Cloudflare posts a
-   comment on the pull request with a **Preview URL**: a temporary copy of the
-   whole site with your change in it. It looks like
-   `https://<branch-name>-arete-website.<your-subdomain>.workers.dev`.
+2. **Open the preview.** Within a few minutes Cloudflare builds a temporary
+   copy of the whole site with your change in it, at
+   `https://<branch-name>-arete-website.mark-dozar.workers.dev`. For
+   `<branch-name>`, take the branch name shown near the top of the pull
+   request, in lowercase, with `/` and any other symbols changed to `-`. For
+   example, branch `codex/new-headline` previews at
+   `https://codex-new-headline-arete-website.mark-dozar.workers.dev`.
+   Cloudflare sometimes also posts a **Preview** link as a comment on the pull
+   request, but not reliably (it often skips the first version and some
+   updates), so use the address above. A missing comment is normal.
 3. **Check the preview** on a computer and on a phone. Read the pull request
    summary to see what changed and where to look.
 4. **Happy with it?** Click **Merge pull request** on GitHub. The change goes
@@ -81,9 +87,14 @@ Good to know about previews:
 
 - Preview links work for anyone who has the link, so do not share them widely.
   Search engines are told not to index them.
-- If a pull request gets no preview link, a Cloudflare setting may be off:
+- Very long branch names (about 50 characters or more) get a shortened preview
+  address with a short code added. If the address from step 2 does not load,
+  open the check named **Workers Builds: arete-website** near the bottom of the
+  pull request and choose **Details** (this needs the Cloudflare login). The
+  last lines of Cloudflare's build log show the exact **Preview URL**.
+- If there is no preview at all, a Cloudflare setting may be off:
   Cloudflare dashboard > **Workers & Pages** > **arete-website** > **Settings** >
-  **Build** > **Branch control** > **Enable Preview Builds**.
+  **Builds** > **Previews Base** > **Builds for Preview branches**.
 
 ## How to undo a bad change
 
