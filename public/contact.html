@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact &amp; Engagement | Arete Luxury Advisory</title>
+  <meta name="description" content="Initiate a confidential consultation with Arete Luxury Advisory, based in Vail, Colorado, and serving luxury hospitality owners and asset managers nationwide.">
+  <link rel="canonical" href="https://areteluxuryadvisory.com/contact">
+  <meta name="theme-color" content="#0F233C">
+  <meta name="color-scheme" content="dark">
+
+  <!-- Social sharing previews (LinkedIn, iMessage, Slack, X, etc.) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Arete Luxury Advisory">
+  <meta property="og:title" content="Contact &amp; Engagement | Arete Luxury Advisory">
+  <meta property="og:description" content="Initiate a confidential consultation with Arete Luxury Advisory. Based in Vail, Colorado, serving luxury resort portfolios, ownership groups, and hospitality asset managers nationwide.">
+  <meta property="og:url" content="https://areteluxuryadvisory.com/contact">
+  <meta property="og:image" content="https://areteluxuryadvisory.com/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Arete Luxury Advisory: Precision Engineering &amp; Asset Intelligence for Luxury Hospitality.">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Contact &amp; Engagement | Arete Luxury Advisory">
+  <meta name="twitter:description" content="Initiate a confidential consultation with Arete Luxury Advisory. Based in Vail, Colorado, serving luxury resort portfolios, ownership groups, and hospitality asset managers nationwide.">
+
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,500&amp;family=Inter:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="/styles.css">
+
+  <!-- Cloudflare Turnstile: the security check that keeps automated spam out of
+       the inquiry form. Apart from the JSON-LD data blocks, this is the only
+       script in the site's files, and it loads on this page only. -->
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="wordmark" href="/">
+        <svg viewBox="12 9.5 41.5 42" width="26" height="26" aria-hidden="true" focusable="false">
+          <path d="M29 10h7l13.5 40h-7z"/>
+          <path d="M29 10h3L19.5 50h-3z"/>
+          <path d="M25 10h5v2.25h-5z"/>
+          <path d="M22 34h21v3H22z"/>
+          <path d="M12.5 48H24v3H12.5z"/>
+          <path d="M39 48h14v3H39z"/>
+        </svg>
+        Arete Luxury Advisory
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="/services">Advisory services</a></li>
+          <li><a href="/principal">Principal &amp; research</a></li>
+          <li><a href="/contact" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero hero--page" aria-labelledby="headline">
+      <div class="wrap">
+        <h1 id="headline">Initiate a Confidential Consultation</h1>
+        <div class="scale" aria-hidden="true"></div>
+        <p class="lede">Based in Vail, Colorado, Arete Luxury Advisory serves luxury resort portfolios, ownership groups, and hospitality asset managers nationwide.</p>
+      </div>
+    </section>
+
+    <section class="section section--light" aria-labelledby="form-heading">
+      <div class="wrap contact-grid">
+        <div>
+          <h2 id="form-heading" class="visually-hidden">Inquiry form</h2>
+          <!-- The form posts to the site's own Worker (src/index.js), which checks
+               the Turnstile token and passes the inquiry to Arete's Google
+               Workspace, which emails it to Mark. The field names (name,
+               title, organization, email, interest, message) must stay in step
+               with src/index.js. -->
+          <form class="inquiry" action="/api/contact" method="post">
+            <p class="form-note">All fields are required.</p>
+
+            <div class="field">
+              <label for="name">Full name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required maxlength="120" pattern=".*\S.*">
+            </div>
+
+            <div class="field">
+              <label for="title">Title or role</label>
+              <p class="hint" id="title-hint">For example, asset manager, VP of operations, or general manager.</p>
+              <input id="title" name="title" type="text" autocomplete="organization-title" required maxlength="120" pattern=".*\S.*" aria-describedby="title-hint">
+            </div>
+
+            <div class="field">
+              <label for="organization">Organization or portfolio name</label>
+              <input id="organization" name="organization" type="text" autocomplete="organization" required maxlength="160" pattern=".*\S.*">
+            </div>
+
+            <div class="field">
+              <label for="email">Email address</label>
+              <p class="hint" id="email-hint">For example, name@company.com.</p>
+              <input id="email" name="email" type="email" autocomplete="email" required maxlength="254" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" aria-describedby="email-hint">
+            </div>
+
+            <div class="field">
+              <label for="interest">Area of interest</label>
+              <select id="interest" name="interest" required>
+                <option value="">Choose one</option>
+                <option>Central Plant Audit</option>
+                <option>Capital Life Planning</option>
+                <option>Interim Task Force Leadership</option>
+                <option>AI &amp; BMS Strategy</option>
+                <option>Owner&rsquo;s Representation</option>
+                <option>Branded Residences</option>
+                <option>Academic &amp; Speaking Inquiry</option>
+                <option>Something else</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="message">Brief overview of property or objective</label>
+              <p class="hint" id="message-hint">Please leave out anything you would not want shared by email.</p>
+              <textarea id="message" name="message" rows="7" required maxlength="4000" aria-describedby="message-hint"></textarea>
+            </div>
+
+            <!-- Turnstile security check. The sitekey is public by design: it belongs
+                 to the widget "Arete website contact form" in Cloudflare (Turnstile),
+                 which allows areteluxuryadvisory.com and mark-dozar.workers.dev.
+                 Its secret key lives only in the Cloudflare secret TURNSTILE_SECRET_KEY.
+                 data-action must stay "contact": src/index.js refuses any other value. -->
+            <div class="cf-turnstile" data-sitekey="0x4AAAAAAGdSNpp06_tZgFSy" data-action="contact" data-theme="light" data-size="flexible"></div>
+            <noscript><p class="form-note">This form&rsquo;s security check needs JavaScript. Please turn it on in your browser to send an inquiry.</p></noscript>
+
+            <button class="button button--navy" type="submit">Send inquiry</button>
+          </form>
+        </div>
+
+        <aside class="aside" aria-label="About your inquiry">
+          <div>
+            <h2>Where your inquiry goes</h2>
+            <p>Straight to Mark Dozar. Inquiries are treated as confidential and used only to respond to you.</p>
+          </div>
+          <div>
+            <h2>What helps</h2>
+            <p>The property or portfolio, its systems or project stage, and the decision you are facing.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__grid">
+      <p class="site-footer__name">Arete Luxury Advisory LLC <span class="sep" aria-hidden="true">|</span> Colorado, USA</p>
+      <nav aria-label="Profiles">
+        <ul>
+          <li><a href="https://www.linkedin.com/in/mark-dozar-mba-mhm-08b4566a">Mark Dozar on LinkedIn</a></li>
+          <li><a href="https://www.uh.edu/hilton-college/degrees-and-programs/online-degrees/doctorate-in-global-hospitality-leadership/meet-the-cohort/biographies/mark-dozar.php">University of Houston Hilton College researcher profile</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Site">
+        <ul>
+          <li><a href="/services">Advisory services</a></li>
+          <li><a href="/principal">Principal &amp; research</a></li>
+          <li><a href="/contact" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+      <p class="site-footer__legal">&copy; 2026 Arete Luxury Advisory LLC. All Rights Reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

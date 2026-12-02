@@ -14,14 +14,31 @@
   // and tested against, so later platform changes cannot alter it unexpectedly.
   "compatibility_date": "2026-12-02",
 
+  // The only server code: the contact form handler. It runs for addresses
+  // under /api/ and nothing else (see "run_worker_first" below).
+  "main": "./src/index.js",
+
   "assets": {
     // The folder whose files are published as the website. Only what is
     // inside public/ goes online; everything else in this repository stays private.
     "directory": "./public/",
 
+    // Lets src/index.js hand a request back to the website files.
+    "binding": "ASSETS",
+
     // When someone visits an address that does not exist, show public/404.html
     // (with a proper "404 Not Found" status) instead of a blank error.
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+
+    // Only addresses under /api/ (the contact form) run src/index.js. Every
+    // page, image and stylesheet is served directly, without it.
+    "run_worker_first": ["/api/*"]
+  },
+
+  // Keeps short logs of contact form outcomes (sent or not sent, and why) in
+  // the Cloudflare dashboard. The handler never logs what visitors typed.
+  "observability": {
+    "enabled": true
   },
 
   // Gives every branch and pull request its own temporary preview address on
@@ -29,19 +46,19 @@
   "preview_urls": true,
 
   // Settings for those preview copies. Cloudflare requires this block for
-  // Worker Previews even when it is empty, as it is here.
+  // Worker Previews even when it is empty, as it is here. Previews do not get
+  // the live site's secrets, so the contact form on a preview link shows the
+  // "not sent" page; it only delivers inquiries from the live site.
   "previews": {}
 
   // Intentionally left out:
-  //  - "main": there is no server code; the site is plain HTML and CSS.
   //  - "routes": the custom domain (areteluxuryadvisory.com) is managed in the
   //    Cloudflare dashboard. Adding routes here would override the dashboard
   //    on every publish.
   //  - "workers_dev": left at its default (on), so the site is also served at
-  //    arete-website.mark-dozar.workers.dev. Until the custom domain works,
-  //    that is the site's only address. AFTER areteluxuryadvisory.com is
-  //    attached and loading, add  "workers_dev": false,  above "preview_urls"
-  //    to retire that second public copy. Do it here, not only in the
-  //    dashboard: a dashboard-only switch is undone by the next publish.
-  //    Branch and pull request previews keep working either way.
+  //    arete-website.mark-dozar.workers.dev. Now that areteluxuryadvisory.com
+  //    is attached, add  "workers_dev": false,  above "preview_urls" to retire
+  //    that second public copy. Do it here, not only in the dashboard: a
+  //    dashboard-only switch is undone by the next publish. Branch and pull
+  //    request previews keep working either way.
 }

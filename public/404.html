@@ -18,8 +18,10 @@
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <header class="masthead">
-    <div class="wrap">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
       <a class="wordmark" href="/">
         <svg viewBox="12 9.5 41.5 42" width="26" height="26" aria-hidden="true" focusable="false">
           <path d="M29 10h7l13.5 40h-7z"/>
@@ -31,6 +33,13 @@
         </svg>
         Arete Luxury Advisory
       </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="/services">Advisory services</a></li>
+          <li><a href="/principal">Principal &amp; research</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </nav>
     </div>
   </header>
 
@@ -40,15 +49,28 @@
         <h1 id="headline">Page not found.</h1>
         <div class="scale" aria-hidden="true"></div>
         <p class="lede">The page you requested does not exist or may have moved.</p>
-        <p class="status"><a href="/">Return to the home page</a></p>
+        <p class="actions"><a class="text-link" href="/">Return to the home page</a></p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">
-      <p>&copy; 2026 Arete Luxury Advisory LLC. All Rights Reserved.</p>
-      <p>Colorado, USA</p>
+    <div class="wrap site-footer__grid">
+      <p class="site-footer__name">Arete Luxury Advisory LLC <span class="sep" aria-hidden="true">|</span> Colorado, USA</p>
+      <nav aria-label="Profiles">
+        <ul>
+          <li><a href="https://www.linkedin.com/in/mark-dozar-mba-mhm-08b4566a">Mark Dozar on LinkedIn</a></li>
+          <li><a href="https://www.uh.edu/hilton-college/degrees-and-programs/online-degrees/doctorate-in-global-hospitality-leadership/meet-the-cohort/biographies/mark-dozar.php">University of Houston Hilton College researcher profile</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Site">
+        <ul>
+          <li><a href="/services">Advisory services</a></li>
+          <li><a href="/principal">Principal &amp; research</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </nav>
+      <p class="site-footer__legal">&copy; 2026 Arete Luxury Advisory LLC. All Rights Reserved.</p>
     </div>
   </footer>
 </body>
