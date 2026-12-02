@@ -1,0 +1,17 @@
+# Installed tools (recreated by `npm ci`)
+node_modules/
+
+# Wrangler's local cache and temporary files
+.wrangler/
+
+# npm error logs
+npm-debug.log*
+
+# Local secrets and environment files: never commit these
+.dev.vars*
+.env*
+
+# Operating system clutter
+.DS_Store
+Thumbs.db
+desktop.ini

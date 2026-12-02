@@ -1,0 +1,47 @@
+// Cloudflare settings for the Arete Luxury Advisory website.
+// Cloudflare reads this file every time it publishes the site.
+// Please do not change it unless you know why: a mistake here can stop the
+// site from publishing. Lines starting with // are notes and are ignored.
+{
+  // Lets code editors check this file for typos (works after `npm install`).
+  "$schema": "./node_modules/wrangler/config-schema.json",
+
+  // The Worker's name in the Cloudflare dashboard. It must match the name
+  // there exactly ("arete-website"), or Cloudflare's automatic builds fail.
+  "name": "arete-website",
+
+  // Locks in the version of Cloudflare's runtime behavior this site was built
+  // and tested against, so later platform changes cannot alter it unexpectedly.
+  "compatibility_date": "2026-12-02",
+
+  "assets": {
+    // The folder whose files are published as the website. Only what is
+    // inside public/ goes online; everything else in this repository stays private.
+    "directory": "./public/",
+
+    // When someone visits an address that does not exist, show public/404.html
+    // (with a proper "404 Not Found" status) instead of a blank error.
+    "not_found_handling": "404-page"
+  },
+
+  // Gives every branch and pull request its own temporary preview address on
+  // workers.dev, so changes can be checked before they go live.
+  "preview_urls": true,
+
+  // Settings for those preview copies. Cloudflare requires this block for
+  // Worker Previews even when it is empty, as it is here.
+  "previews": {}
+
+  // Intentionally left out:
+  //  - "main": there is no server code; the site is plain HTML and CSS.
+  //  - "routes": the custom domain (areteluxuryadvisory.com) is managed in the
+  //    Cloudflare dashboard. Adding routes here would override the dashboard
+  //    on every publish.
+  //  - "workers_dev": left at its default (on), so the site is also served at
+  //    arete-website.<subdomain>.workers.dev. Until the custom domain works,
+  //    that is the site's only address. AFTER areteluxuryadvisory.com is
+  //    attached and loading, add  "workers_dev": false,  above "preview_urls"
+  //    to retire that second public copy. Do it here, not only in the
+  //    dashboard: a dashboard-only switch is undone by the next publish.
+  //    Branch and pull request previews keep working either way.
+}

@@ -1,0 +1,22 @@
+# Store all text files with Unix (LF) line endings, whatever the editor's OS.
+* text=auto eol=lf
+
+# Binary files: never convert line endings or show text diffs.
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.webp  binary
+*.avif  binary
+*.ico   binary
+*.pdf   binary
+*.woff  binary
+*.woff2 binary
+*.ttf   binary
+*.otf   binary
+*.eot   binary
+*.mp4   binary
+*.webm  binary
+*.mov   binary
+*.mp3   binary
+*.zip   binary

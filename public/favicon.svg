@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Arete Luxury Advisory</title>
+  <rect width="64" height="64" rx="12" fill="#0F233C"/>
+  <g fill="#C5A059" transform="translate(-0.75 1.5)">
+    <path d="M29 10h7l13.5 40h-7z"/>
+    <path d="M29 10h3L19.5 50h-3z"/>
+    <path d="M25 10h5v2.25h-5z"/>
+    <path d="M22 34h21v3H22z"/>
+    <path d="M12.5 48H24v3H12.5z"/>
+    <path d="M39 48h14v3H39z"/>
+  </g>
+</svg>
