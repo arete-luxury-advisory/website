@@ -73,9 +73,9 @@ else, ask why before merging it.
    request, in lowercase, with `/` and any other symbols changed to `-`. For
    example, branch `codex/new-headline` previews at
    `https://codex-new-headline-arete-website.mark-dozar.workers.dev`.
-   Cloudflare also comments a **Preview** link on the pull request, but only
-   for changes pushed after the pull request was opened, so the first version
-   of a pull request often has no comment. That is normal.
+   Cloudflare sometimes also posts a **Preview** link as a comment on the pull
+   request, but not reliably (it often skips the first version and some
+   updates), so use the address above. A missing comment is normal.
 3. **Check the preview** on a computer and on a phone. Read the pull request
    summary to see what changed and where to look.
 4. **Happy with it?** Click **Merge pull request** on GitHub. The change goes
