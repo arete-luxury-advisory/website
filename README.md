@@ -140,9 +140,11 @@ Good to know about previews:
   switched off on purpose and does not show the site.
 - Very long branch names (about 50 characters or more) get a shortened preview
   address with a short code added. If the address from step 2 does not load,
-  open the check named **Workers Builds: arete-website** near the bottom of the
-  pull request and choose **Details** (this needs the Cloudflare login). The
-  last lines of Cloudflare's build log show the exact **Preview URL**.
+  click the check named **Workers Builds: arete-website** near the bottom of
+  the pull request (under **All checks have passed**, click the arrow to show
+  it), then the link next to **Build ID**. That opens the build in Cloudflare
+  (this needs the Cloudflare login); its blue **Visit** button at the top
+  right opens the preview.
 - If there is no preview at all, a Cloudflare setting may be off:
   Cloudflare dashboard > **Workers & Pages** > **arete-website** > **Settings** >
   **Builds** > **Previews Base** > **Builds for Preview branches**.
