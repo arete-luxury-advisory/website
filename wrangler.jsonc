@@ -41,8 +41,19 @@
     "enabled": true
   },
 
+  // Turns off the site's plain workers.dev address,
+  // arete-website.mark-dozar.workers.dev, so visitors use
+  // areteluxuryadvisory.com. Previews keep their own workers.dev addresses
+  // (see "preview_urls" below). Keep this here, not only in the dashboard: a
+  // dashboard-only switch is undone by the next publish.
+  "workers_dev": false,
+
   // Gives every branch and pull request its own temporary preview address on
-  // workers.dev, so changes can be checked before they go live.
+  // workers.dev, so changes can be checked before they go live. It also gives
+  // every published version its own hard-to-guess workers.dev link (a
+  // "Version URL", listed under Deployments). This is separate from
+  // "workers_dev" above. Keep it set to true: without it, previews could end
+  // up switched off along with the workers.dev address.
   "preview_urls": true,
 
   // Settings for those preview copies. Cloudflare requires this block for
@@ -55,10 +66,4 @@
   //  - "routes": the custom domain (areteluxuryadvisory.com) is managed in the
   //    Cloudflare dashboard. Adding routes here would override the dashboard
   //    on every publish.
-  //  - "workers_dev": left at its default (on), so the site is also served at
-  //    arete-website.mark-dozar.workers.dev. Now that areteluxuryadvisory.com
-  //    is attached, add  "workers_dev": false,  above "preview_urls" to retire
-  //    that second public copy. Do it here, not only in the dashboard: a
-  //    dashboard-only switch is undone by the next publish. Branch and pull
-  //    request previews keep working either way.
 }

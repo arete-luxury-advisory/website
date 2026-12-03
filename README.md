@@ -82,9 +82,9 @@ else, ask why before merging it.
 
 Good to know:
 
-- **Preview links do not send inquiries.** Previews do not get the live
-  site's keys, so the form on a preview shows the "not sent" page. Only the
-  live site delivers.
+- **Preview links do not send inquiries.** Previews (the links with a branch
+  name in front) do not get the live site's keys, so the form on a preview
+  shows the "not sent" page.
 - **If inquiries stop arriving:** in the Cloudflare dashboard, open
   **Workers & Pages** > **arete-website** > **Observability** (logs). Each
   attempt is logged as `sent`, `sent-duplicate` (a double click, ignored)
@@ -126,6 +126,9 @@ Good to know about previews:
 
 - Preview links work for anyone who has the link, so do not share them widely.
   Search engines are told not to index them.
+- The site's address is areteluxuryadvisory.com. The workers.dev address
+  without a branch name in front, `arete-website.mark-dozar.workers.dev`, is
+  switched off on purpose and does not show the site.
 - Very long branch names (about 50 characters or more) get a shortened preview
   address with a short code added. If the address from step 2 does not load,
   open the check named **Workers Builds: arete-website** near the bottom of the
@@ -238,10 +241,18 @@ through Cloudflare's builds from GitHub.
   GHSA-37g9-w4hg-h9qr in a package that Wrangler's local preview server uses.
   Remove it once `npm ls ws` shows Wrangler bringing in ws 8.23.1 or later on
   its own.
-- **After areteluxuryadvisory.com is attached and working:** add
-  `"workers_dev": false` to `wrangler.jsonc` (the file explains where), so the
-  site stops being served at a second, workers.dev address. Preview links keep
-  working.
+- **`"workers_dev": false` in `wrangler.jsonc`** turns off the site's plain
+  workers.dev address, `arete-website.mark-dozar.workers.dev`, so visitors use
+  areteluxuryadvisory.com. `"preview_urls": true` is a separate setting. It
+  keeps the branch preview links working, and it also gives every published
+  version its own hard-to-guess workers.dev link (Cloudflare calls these
+  Version URLs and lists them under Deployments; the link for the live version
+  runs the live site). Keep both in the file: a switch made only in the
+  Cloudflare dashboard is undone by the next publish. With
+  this setting, the build log for `main` lists no workers.dev address and says
+  `No targets deployed for arete-website`. That is expected, not an error. To
+  bring the workers.dev address back, change `false` to `true` and merge that
+  change into `main`.
 
 A page saved as `public/example.html` is served at `/example` (the `.html` is
 dropped and `/example.html` redirects there). Link to pages without `.html`.
