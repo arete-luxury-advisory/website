@@ -3,8 +3,9 @@
 This repository holds the website for **Arete Luxury Advisory LLC** at
 <https://areteluxuryadvisory.com>.
 
-For now the site is a single "full website coming soon" holding page. The full
-site will be built here later.
+The site has four pages (Home, Advisory Services, Principal & Research, and
+Contact) and a contact form that sends each inquiry to Mark's Google
+Workspace inbox as its own email, starred and labeled "Website inquiries".
 
 ## The one rule to remember
 
@@ -43,13 +44,18 @@ separate branch and proposed in a **pull request**, so you can look at them firs
 | Item | What it is | Who should edit it |
 | --- | --- | --- |
 | `public/` | **The website itself.** Every file in this folder is published, and nothing outside it is. | Owners and the AI assistant |
-| `public/index.html` | The home page (currently the holding page). | Owners and the AI assistant |
+| `public/index.html` | The home page. | Owners and the AI assistant |
+| `public/services.html` | Advisory Services (`/services`). | Owners and the AI assistant |
+| `public/principal.html` | Principal & Research, about Mark (`/principal`). | Owners and the AI assistant |
+| `public/contact.html` | Contact, with the inquiry form (`/contact`). Its field names, form action and security-check settings (`data-sitekey`, `data-action="contact"`) must not change without the technical helper. | Owners and the AI assistant (wording only) |
+| `public/thank-you.html`, `public/inquiry-not-sent.html` | Shown after the form is sent, or if it could not be sent. Hidden from search engines. | Owners and the AI assistant |
 | `public/404.html` | The "Page not found" page, shown when someone visits an address that does not exist. | Owners and the AI assistant |
 | `public/styles.css` | The look of the site: brand colors, fonts, spacing and layout. | Owners and the AI assistant |
 | `public/favicon.svg`, `public/favicon.ico`, `public/apple-touch-icon.png` | The gold "A" icon shown in browser tabs, bookmarks and phone home screens. | Owners and the AI assistant |
 | `public/og-image.png` | The picture shown when the site is shared on LinkedIn, in messages, and so on. It shows the home page headline, so update it if the headline changes. | Owners and the AI assistant |
 | `public/robots.txt`, `public/sitemap.xml` | Tell search engines what to index. Add each new page to the sitemap. | Owners and the AI assistant |
-| `wrangler.jsonc` | Cloudflare settings (site name, which folder to publish, preview links). | Technical helper only |
+| `src/index.js` | The contact form handler: the site's only server code. | Technical helper only |
+| `wrangler.jsonc` | Cloudflare settings (site name, which folder to publish, the form handler, preview links). | Technical helper only |
 | `package.json`, `package-lock.json` | Pin the versions of Cloudflare's publishing tool (Wrangler) and of npm. | Technical helper only |
 | `AGENTS.md` | Rules that ChatGPT Codex and other AI assistants follow when editing or reviewing this repository. | Owners, on purpose only |
 | `README.md` | This guide. | Owners, on purpose only |
@@ -57,6 +63,39 @@ separate branch and proposed in a **pull request**, so you can look at them firs
 
 In short: **the site files live in `/public`.** If a change touches anything
 else, ask why before merging it.
+
+## The contact form
+
+1. A visitor fills in the form on `/contact`. Cloudflare Turnstile, a
+   privacy-friendly security check, confirms a person is sending it.
+2. The site's form handler (`src/index.js`) checks every field and the
+   security check, then passes the inquiry to a small Google Apps Script in
+   Mark's Google Workspace account.
+3. The Apps Script emails the inquiry to Mark's normal inbox. A Gmail
+   filter stars it, labels it **Website inquiries** and marks it important,
+   so that label is the list of leads. There is no spreadsheet.
+4. To answer, use the **Write back to …** button in the email. It opens a new
+   email to the person who wrote in. (The email comes from Mark's own
+   account, so Gmail's Reply button may address Mark instead.)
+5. The visitor sees "Inquiry sent." If anything failed, they see "Your inquiry
+   was not sent" and can try again.
+
+Good to know:
+
+- **Preview links do not send inquiries.** Previews do not get the live
+  site's keys, so the form on a preview shows the "not sent" page. Only the
+  live site delivers.
+- **If inquiries stop arriving:** in the Cloudflare dashboard, open
+  **Workers & Pages** > **arete-website** > **Observability** (logs). Each
+  attempt is logged as `sent`, `sent-duplicate` (a double click, ignored)
+  or `not-sent` with a short reason, such as `turnstile-...` (security check)
+  or `delivery-...` (the Apps Script or its email). The logs never contain
+  what visitors typed.
+- The form's keys are stored in Cloudflare as **secrets** (Workers & Pages >
+  arete-website > Settings > Variables and Secrets), never in this
+  repository: `TURNSTILE_SECRET_KEY`, `CONTACT_WEBHOOK_URL` and
+  `CONTACT_WEBHOOK_TOKEN`. The Turnstile *sitekey* in `public/contact.html` is
+  public by design.
 
 ## How to make a change safely
 
@@ -148,6 +187,42 @@ npm ci           # installs the exact versions in package-lock.json
 npm run dev      # local copy at http://localhost:8787
 npm run check    # wrangler deploy --dry-run: checks the setup, publishes nothing
 ```
+
+To try the contact form locally, create a file named `.dev.vars` (Git ignores
+it) with Cloudflare's public Turnstile **test** secret and a stand-in for the
+Apps Script, for example:
+
+```sh
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+CONTACT_WEBHOOK_URL=http://127.0.0.1:8799/exec
+CONTACT_WEBHOOK_TOKEN=local-test-token
+```
+
+and temporarily set `data-sitekey` in `public/contact.html` to the test
+sitekey `1x00000000000000000000AA` (never commit that). Anything listening on
+port 8799 that answers `{"ok": true}` will do as the stand-in. With the test
+secret, the handler skips its hostname and action checks, because test tokens
+carry neither. It accepts a test secret only on a local address: on the live
+site it refuses every inquiry and logs `test-secret-on-live-site`, so a test
+secret pasted there by mistake cannot switch spam protection off.
+
+- **Form handler:** `src/index.js` runs only for `/api/*`
+  (`run_worker_first` in `wrangler.jsonc`), so pages and files never invoke
+  it and cost nothing. It accepts only same-site form posts of up to 64 KB,
+  verifies the Turnstile token (including its action and hostname with the
+  real key), and redirects to `/thank-you` or `/inquiry-not-sent`. Each
+  inquiry carries an id derived from its Turnstile token, so a double click or
+  a resend of the same form is recognized and not emailed twice.
+- **Apps Script:** the receiving script is a standalone Apps Script project
+  ("Arete website inquiries") in Mark's Google Workspace Drive, deployed as a
+  web app (Execute as: Me; Who has access: Anyone). It checks the shared token
+  (`CONTACT_WEBHOOK_TOKEN`, stored as the script property `SHARED_TOKEN`),
+  skips ids it has already sent, and emails the inquiry to Mark. Its only
+  Google permission is "Send email as you". If the email cannot be sent it
+  answers with an error, so the visitor sees "not sent" and can try again.
+  The script and its setup notes are kept outside this repository. After editing it,
+  deploy a **new version of the same deployment** so its address does not
+  change.
 
 There are deliberately no npm scripts that publish. Publishing happens only
 through Cloudflare's builds from GitHub.
