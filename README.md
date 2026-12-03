@@ -36,8 +36,12 @@ separate branch and proposed in a **pull request**, so you can look at them firs
   Codex connector** (lets Codex propose changes).
 - **Cloudflare:** the Worker named `arete-website` publishes the site from
   `main` and builds the preview links.
-- **Protection on `main`:** once the GitHub ruleset is on, GitHub refuses any
-  change to `main` that does not come through a pull request.
+- **Protection on `main`:** a GitHub ruleset refuses any change to `main`
+  that does not come through a pull request, and it keeps the merge button
+  locked until Cloudflare's build check, **Workers Builds: arete-website**,
+  has passed. Nobody can bypass it, including the Owner. GitHub also blocks
+  commits that contain passwords or keys (push protection), and deletes a
+  pull request's branch once it is merged.
 
 ## What is in this repository
 
@@ -117,8 +121,13 @@ Good to know:
    updates), so use the address above. A missing comment is normal.
 3. **Check the preview** on a computer and on a phone. Read the pull request
    summary to see what changed and where to look.
-4. **Happy with it?** Click **Merge pull request** on GitHub. The change goes
-   live on areteluxuryadvisory.com automatically.
+4. **Happy with it?** Wait for the check **Workers Builds: arete-website** near
+   the bottom of the pull request to show a green tick (usually a minute or
+   two; the merge button stays locked until then). Then click the green merge
+   button on GitHub (**Merge pull request** or **Squash and merge**) and
+   confirm. The change goes live on areteluxuryadvisory.com automatically. If
+   the check fails (a red cross), do not try to get around it: ask Codex to
+   fix the problem, or ask the technical helper.
 5. **Not happy?** Ask Codex for adjustments, or click **Close pull request**
    without merging. Nothing goes live.
 
@@ -131,9 +140,11 @@ Good to know about previews:
   switched off on purpose and does not show the site.
 - Very long branch names (about 50 characters or more) get a shortened preview
   address with a short code added. If the address from step 2 does not load,
-  open the check named **Workers Builds: arete-website** near the bottom of the
-  pull request and choose **Details** (this needs the Cloudflare login). The
-  last lines of Cloudflare's build log show the exact **Preview URL**.
+  click the check named **Workers Builds: arete-website** near the bottom of
+  the pull request (under **All checks have passed**, click the arrow to show
+  it), then the link next to **Build ID**. That opens the build in Cloudflare
+  (this needs the Cloudflare login); its blue **Visit** button at the top
+  right opens the preview.
 - If there is no preview at all, a Cloudflare setting may be off:
   Cloudflare dashboard > **Workers & Pages** > **arete-website** > **Settings** >
   **Builds** > **Previews Base** > **Builds for Preview branches**.
